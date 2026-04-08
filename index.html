@@ -1,172 +1,318 @@
 <!DOCTYPE html>
-<html lang = "en">
+<html lang="en">
 <head>
-    <title>My Page</title>
-    <link rel = "stylesheet" type = "text/css" href = "css/style.css">
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <title>Ján Findra</title>
+    <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" type='text/css' href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css">
-    <script src="js/navigationButton.js"></script>
-    <script src="js/timeline.js"></script>
-    <script src="js/experience.js"></script>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css">
+    <script src="js/main.js" defer></script>
 </head>
 <body>
-    <div class = "header">
-        <a id="logo" href="https://findraj.github.io/"><i class="fa-solid fa-laptop-code"></i></a>
-        <nav>
-            <div id = "navbar">
-                <ul>
-                    <li><a href = "#aboutme">About me</a></li>
-                    <li><a href = "#skills">Skills</a></li>
-                    <li><a href = "#projects">Projects</a></li>
-                    <li><a href = "#education">Education</a></li>
-                    <li><a href = "#experience">Experience</a></li>
-                    <li><a href = "#contact">Contact</a></li>
-                </ul>
-            </div>
-            <div id = "navbar-menu">
-                <ul>
-                    <li><a href = "#aboutme" onclick="hideShow()">About me</a></li>
-                    <li><a href = "#skills" onclick="hideShow()">Skills</a></li>
-                    <li><a href = "#projects" onclick="hideShow()">Projects</a></li>
-                    <li><a href = "#education" onclick="hideShow()">Education</a></li>
-                    <li><a href = "#experience" onclick="hideShow()">Experience</a></li>
-                    <li><a href = "#contact" onclick="hideShow()">Contact</a></li>
-                </ul>
-            </div>
-            <div id = "navbar-button">
-                <button type="button" onclick="hideShow()">
-                    <span class="icon-bar"></span>
-                    <span class="icon-bar"></span>
-                    <span class="icon-bar"></span>
-                </button>
-            </div>
-        </nav>
+    <nav id="nav">
+        <a id="logo" href="#hero"><i class="fa-solid fa-laptop-code"></i></a>
+        <ul id="nav-links">
+            <li><a href="#about">About</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#education">Education</a></li>
+            <li><a href="#experience">Experience</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+        <button id="menu-btn" aria-label="Toggle menu" onclick="toggleMenu()">
+            <span></span><span></span><span></span>
+        </button>
+    </nav>
+
+    <div id="mobile-menu">
+        <ul>
+            <li><a href="#about" onclick="toggleMenu()">About</a></li>
+            <li><a href="#skills" onclick="toggleMenu()">Skills</a></li>
+            <li><a href="#projects" onclick="toggleMenu()">Projects</a></li>
+            <li><a href="#education" onclick="toggleMenu()">Education</a></li>
+            <li><a href="#experience" onclick="toggleMenu()">Experience</a></li>
+            <li><a href="#contact" onclick="toggleMenu()">Contact</a></li>
+        </ul>
     </div>
-    <div class = "main">
-        <h1>Ján Findra</h1>
-        <section id = "aboutme">
-            <img src="img/me.jpg" alt="me">
-            <div>
-                <h2>About me</h2>
-                <p>My name is Ján Findra and I am a student at the BUT (Brno University of Technology) FIT (Faculty of Informatics). I am currently studying the second year of the bachelor's degree in the field of Informatics. I am interested in programming, web development, and hardware. I am also interested in the field of artificial intelligence and machine learning. I am constantly trying to improve my skills and learn new things. I am a responsible and reliable person who is able to work in a team as well as individually. I am also able to work under pressure and meet deadlines. I am looking for an internship or part-time job in the field of IT, where I can use my skills and knowledge and gain new experience.</p>
+
+    <section id="hero">
+        <h1>bc.  Ján  Findra</h1>
+        <p>Computer Science Student &amp; Quality Engineer</p>
+        <a href="#about" class="scroll-hint" aria-label="Scroll down"><i class="fa-solid fa-chevron-down"></i></a>
+    </section>
+
+    <section id="about">
+        <div class="section-inner">
+            <div id="about-content">
+                <img src="img/me.jpg" alt="Ján Findra">
+                <div class="about-text">
+                    <h2>About me</h2>
+                    <p>My name is Ján Findra and I am a student at the BUT (Brno University of Technology) FIT (Faculty of Informatics) with specialization on Cyber Security, currently pursuing a master's degree in Informatics. I am interested in programming, web development, and hardware, as well as artificial intelligence and machine learning. I am constantly trying to improve my skills and learn new things. I am a responsible and reliable person who works well both in a team and independently.</p>
+                </div>
             </div>
-        </section>
-        <section id="skills">
+        </div>
+    </section>
+
+    <section id="skills">
+        <div class="section-inner">
             <h2>Skills</h2>
-                <div id="skills-icons">
-                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/c/c-original.svg" alt="c">
-                    <p>c : proficient</p>
-                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/cplusplus/cplusplus-original.svg" alt="c++">
-                    <p>c++ : proficient</p>
-                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/csharp/csharp-original.svg" alt="c#">
-                    <p>c# : intermediate</p>
-                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg" alt="python">
-                    <p>Python : proficient</p>
-                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/docker/docker-original.svg" alt="docker">
-                    <p>Docker : intermediate</p>
-                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/git/git-original.svg" alt="git">
-                    <p>git : proficient</p>
-                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/php/php-original.svg" alt="php">
-                    <p>php : intermediate</p>
-                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/html5/html5-original.svg" alt="html5">
-                    <p>HTML5 : intermediate</p>
-                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/css3/css3-original.svg" alt="css3">
-                    <p>CSS3 : intermediate</p>
-                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/bash/bash-original.svg" alt="bash">
-                    <p>Bash : intermediate</p>
-                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/sqldeveloper/sqldeveloper-original.svg" alt="oracleSQL">
-                    <p>Oracle SQL : beginner</p>
+            <div id="skills-grid">
+                <div class="skill-item">
+                    <div class="skill-card">
+                        <div class="skill-front">
+                            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/c/c-original.svg" alt="C">
+                            <span>C</span>
+                        </div>
+                        <div class="skill-back">
+                            <span class="skill-name">C</span>
+                            <span class="skill-level">Proficient</span>
+                        </div>
+                    </div>
                 </div>
-        </section>
-        <section id = "projects">
+                <div class="skill-item">
+                    <div class="skill-card">
+                        <div class="skill-front">
+                            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/cplusplus/cplusplus-original.svg" alt="C++">
+                            <span>C++</span>
+                        </div>
+                        <div class="skill-back">
+                            <span class="skill-name">C++</span>
+                            <span class="skill-level">Proficient</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-card">
+                        <div class="skill-front">
+                            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/csharp/csharp-original.svg" alt="C#">
+                            <span>C#</span>
+                        </div>
+                        <div class="skill-back">
+                            <span class="skill-name">C#</span>
+                            <span class="skill-level">Intermediate</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-card">
+                        <div class="skill-front">
+                            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg" alt="Python">
+                            <span>Python</span>
+                        </div>
+                        <div class="skill-back">
+                            <span class="skill-name">Python</span>
+                            <span class="skill-level">Proficient</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-card">
+                        <div class="skill-front">
+                            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/docker/docker-original.svg" alt="Docker">
+                            <span>Docker</span>
+                        </div>
+                        <div class="skill-back">
+                            <span class="skill-name">Docker</span>
+                            <span class="skill-level">Intermediate</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-card">
+                        <div class="skill-front">
+                            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/git/git-original.svg" alt="Git">
+                            <span>Git</span>
+                        </div>
+                        <div class="skill-back">
+                            <span class="skill-name">Git</span>
+                            <span class="skill-level">Proficient</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-card">
+                        <div class="skill-front">
+                            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/php/php-original.svg" alt="PHP">
+                            <span>PHP</span>
+                        </div>
+                        <div class="skill-back">
+                            <span class="skill-name">PHP</span>
+                            <span class="skill-level">Intermediate</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-card">
+                        <div class="skill-front">
+                            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/html5/html5-original.svg" alt="HTML5">
+                            <span>HTML5</span>
+                        </div>
+                        <div class="skill-back">
+                            <span class="skill-name">HTML5</span>
+                            <span class="skill-level">Intermediate</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-card">
+                        <div class="skill-front">
+                            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/css3/css3-original.svg" alt="CSS3">
+                            <span>CSS3</span>
+                        </div>
+                        <div class="skill-back">
+                            <span class="skill-name">CSS3</span>
+                            <span class="skill-level">Intermediate</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-card">
+                        <div class="skill-front">
+                            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/bash/bash-original.svg" alt="Bash">
+                            <span>Bash</span>
+                        </div>
+                        <div class="skill-back">
+                            <span class="skill-name">Bash</span>
+                            <span class="skill-level">Intermediate</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-card">
+                        <div class="skill-front">
+                            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/sqldeveloper/sqldeveloper-original.svg" alt="Oracle SQL">
+                            <span>Oracle SQL</span>
+                        </div>
+                        <div class="skill-back">
+                            <span class="skill-name">Oracle SQL</span>
+                            <span class="skill-level">Beginner</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="projects">
+        <div class="section-inner">
             <h2>Projects</h2>
-            <div>
-                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/github/github-original.svg" alt="github">
-                <p>Check my <a href="https://github.com/findraj">GitHub</a></p>
+            <div class="projects-grid">
+                <div class="project-card">
+                    <div class="project-header">
+                        <i class="fa-brands fa-github"></i>
+                        <a href="https://github.com/cadik/TMS" target="_blank" rel="noopener">cadik/TMS</a>
+                    </div>
+                    <h3>TMS</h3>
+                    <p>Contributor. As part of my Bachelor thesis I've implemented 3 methods based on research papers. TMS stands for Tone Mapping Studio and it is open source project to implement methods of tone mapping in one tool.</p>
+                    <div class="project-tags">
+                        <span>C++</span>
+                        <span>Bash</span>
+                        <span>Docker</span>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <div class="project-header">
+                        <i class="fa-brands fa-github"></i>
+                        <a href="https://github.com/findraj/Simple-Packet-Sniffer" target="_blank" rel="noopener">findraj/Simple-Packet-Sniffer</a>
+                    </div>
+                    <h3>Simple Packet Sniffer</h3>
+                    <p>CLI tool for sniffing (capturing and parsing) incoming and outgoing packets</p>
+                    <div class="project-tags">
+                        <span>C++</span>
+                        <span>Bash</span>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <div class="project-header">
+                        <i class="fa-brands fa-github"></i>
+                        <a href="https://github.com/findraj/Network-Traffic-Monitoring-Tool" target="_blank" rel="noopener">findraj/Network-Traffic-Monitoring-Tool</a>
+                    </div>
+                    <h3>Network Traffic Monitoring Tool</h3>
+                    <p>CLI tool similar to iftop</p>
+                    <div class="project-tags">
+                        <span>C++</span>
+                        <span>Bash</span>
+                    </div>
+                </div>
             </div>
-        </section>
-        <section id="education">
+            <a href="https://github.com/findraj" class="github-link" target="_blank" rel="noopener">
+                <i class="fa-brands fa-github"></i>
+                <span>findraj on GitHub</span>
+            </a>
+        </div>
+    </section>
+
+    <section id="education">
+        <div class="section-inner">
             <h2>Education</h2>
-            <section id="studies">
-                <h3>Studies</h3>
-                <div id="timeline">
-                    <div class="line"></div>
-                    <div id="2013"></div>
-                    <div class="line" id="line1"></div>
-                    <div id="2018"></div>
-                    <div class="line" id="line2"></div>
-                    <div id="2021"></div>
-                    <div class="line" id="line3"></div>
-                    <div id="2022"></div>
-                    <div class="line" id="line4"></div>
+            <div class="entry-list">
+                <div class="entry-item">
+                    <div class="entry-period">2025 – present</div>
+                    <div class="entry-details">
+                        <strong>Master's degree — Informatics</strong>
+                        <span>Brno University of Technology, Faculty of Informatics, CZ</span>
+                    </div>
                 </div>
-                <div id="timeline-content">
-                    <ul>
-                        <li onmouseenter="universityEnter()" onmouseleave="universityLeave()">
-                            <div>2022 - present</div>
-                            <div>Brno University of Technology, Faculty of Informatics, Bachelor's degree, CZ</div>    
-                        </li>
-                        <li onmouseenter="grammarSchoolEnter()" onmouseleave="grammarSchoolLeave()">
-                            <div>2018 - 2022</div>
-                            <div>Grammar school, SK</div>
-                        </li>
-                        <li onmouseenter="languageSchoolEnter()" onmouseleave="languageSchoolLeave()">
-                            <div>2013 - 2021</div>
-                            <div>English language school, SK</div>
-                        </li>
-                    </ul>
+                <div class="entry-item">
+                    <div class="entry-period">2022 – 2025</div>
+                    <div class="entry-details">
+                        <strong>Bachelor's degree — Informatics</strong>
+                        <span>Brno University of Technology, Faculty of Informatics, CZ</span>
+                    </div>
                 </div>
-            </section>
-            <section id = "languages">
-                <h3>Languages</h3>
-                <ul>
-                    <li>
-                        <span>🇸🇰</span>
-                        Slovak - native
-                    </li>
-                    <li>
-                        <span>🇬🇧</span>
-                        English - C1-C2 (state exam)
-                    </li>
-                    <li>
-                        <span>🇩🇪</span>
-                        German - B1 (650+ day streak on Duolingo)
-                    </li>
-                </ul>
-            </section>
-        </section>
-        <section id="experience">
-            <h2>Work experience</h2>
-            <ul>
-                <li onmouseenter="ekofarmEnter()" onmouseleave="ekofarmLeave()">
-                    <span>Jun 2023 - Aug 2023</span>
-                    <span>Ekofarm, SWE</span>
-                </li>
-                <li onmouseenter="logisticsEnter()" onmouseleave="logisticsLeave()">
-                    <span>Jun 2022 - Aug 2022</span>
-                    <span>Logistic center, GER</span>
-                </li>
-                <li onmouseenter="gastronomyEnter()" onmouseleave="gastronomyLeave()">
-                    <span>Jul 2021 - Aug 2021</span>
-                    <span>Gastronomy, GER</span>
-                </li>
+                <div class="entry-item">
+                    <div class="entry-period"> 2013 – 2021</div>
+                    <div class="entry-details">
+                        <strong>English language School</strong>
+                        <span>Jazyková škola Poprad, SK</span>
+                    </div>
+                </div>
+            </div>
+
+            <h3>Languages</h3>
+            <ul class="lang-list">
+                <li><span>🇬🇧</span> English — C1–C2 (state exam)</li>
+                <li><span>🇸🇰</span> Slovak — native</li>
+                <li><span>🇩🇪</span> German — B1 (Duolingo)</li>
             </ul>
-        </section>
-        <section id="contact">
-            <h3>Contact</h3>
-            <div>
-                <span><i class="fa-regular fa-envelope"></i></span>
-                <span>jankofindra@gmail.com</span>
+        </div>
+    </section>
+
+    <section id="experience">
+        <div class="section-inner">
+            <h2>Work Experience</h2>
+            <div class="entry-list">
+                <div class="entry-item">
+                    <div class="entry-period">March 2025 – present</div>
+                    <div class="entry-details">
+                        <strong>Fortix</strong>
+                        <span>Quality Engineer · Full Remote</span>
+                        <p>Providing testing and support for developers to ensure the quality of the developed product.</p>
+                    </div>
+                </div>
             </div>
-            <div>
-                <span><i class="fa-brands fa-discord"></i></span>
-                <span>Soteks</span>
+        </div>
+    </section>
+
+    <section id="contact">
+        <div class="section-inner">
+            <h2>Contact</h2>
+            <div class="contact-list">
+                <a href="mailto:jankofindra@gmail.com">
+                    <i class="fa-regular fa-envelope"></i>
+                    <span>jankofindra@gmail.com</span>
+                </a>
+                <div>
+                    <i class="fa-brands fa-discord"></i>
+                    <span>Soteks</span>
+                </div>
+                <a href="https://instagram.com/findrajan" target="_blank" rel="noopener">
+                    <i class="fa-brands fa-instagram"></i>
+                    <span>@findrajan</span>
+                </a>
             </div>
-            <div>
-                <span><i class="fa-brands fa-instagram"></i></span>
-                <span>@findrajan</span>
-            </div>
-        </section>
-    </div>
+        </div>
+    </section>
+</body>
 </html>
