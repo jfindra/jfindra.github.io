@@ -10,6 +10,9 @@
     <script src="js/main.js" defer></script>
 </head>
 <body>
+
+    <div id="scroll-progress"></div>
+
     <nav id="nav">
         <a id="logo" href="#hero"><i class="fa-solid fa-laptop-code"></i></a>
         <ul id="nav-links">
@@ -36,14 +39,30 @@
         </ul>
     </div>
 
+    <nav id="section-dots" aria-label="Section navigation">
+        <a href="#hero"       data-label="Top"><span></span></a>
+        <a href="#about"      data-label="About"><span></span></a>
+        <a href="#skills"     data-label="Skills"><span></span></a>
+        <a href="#projects"   data-label="Projects"><span></span></a>
+        <a href="#education"  data-label="Education"><span></span></a>
+        <a href="#experience" data-label="Experience"><span></span></a>
+        <a href="#contact"    data-label="Contact"><span></span></a>
+    </nav>
+
+    <!-- ── Hero ── -->
     <section id="hero">
-        <h1>bc.  Ján  Findra</h1>
-        <p>Computer Science Student &amp; Quality Engineer</p>
-        <a href="#about" class="scroll-hint" aria-label="Scroll down"><i class="fa-solid fa-chevron-down"></i></a>
+        <div class="hero-content fade-in visible">
+            <h1>bc. Ján Findra</h1>
+            <p>Computer Science Student &amp; Quality Engineer</p>
+        </div>
+        <a href="#about" class="scroll-hint" aria-label="Scroll down">
+            <i class="fa-solid fa-chevron-down"></i>
+        </a>
     </section>
 
+    <!-- ── About ── -->
     <section id="about">
-        <div class="section-inner">
+        <div class="section-inner fade-in">
             <div id="about-content">
                 <img src="img/me.jpg" alt="Ján Findra">
                 <div class="about-text">
@@ -54,148 +73,136 @@
         </div>
     </section>
 
+    <!-- ── Skills ── -->
     <section id="skills">
-        <div class="section-inner">
+        <div class="section-inner fade-in">
             <h2>Skills</h2>
-            <div id="skills-grid">
-                <div class="skill-item">
-                    <div class="skill-card">
-                        <div class="skill-front">
-                            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/c/c-original.svg" alt="C">
-                            <span>C</span>
+            <div class="skills-categories">
+
+                <div class="skills-category">
+                    <p class="category-label">Languages</p>
+                    <div class="skills-group">
+                        <div class="skill-item">
+                            <div class="skill-card">
+                                <div class="skill-front">
+                                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/c/c-original.svg" alt="C">
+                                    <span>C</span>
+                                </div>
+                                <div class="skill-back"><span class="skill-name">C</span><span class="skill-level">Proficient</span></div>
+                            </div>
                         </div>
-                        <div class="skill-back">
-                            <span class="skill-name">C</span>
-                            <span class="skill-level">Proficient</span>
+                        <div class="skill-item">
+                            <div class="skill-card">
+                                <div class="skill-front">
+                                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/cplusplus/cplusplus-original.svg" alt="C++">
+                                    <span>C++</span>
+                                </div>
+                                <div class="skill-back"><span class="skill-name">C++</span><span class="skill-level">Proficient</span></div>
+                            </div>
                         </div>
-                    </div>
-                </div>
-                <div class="skill-item">
-                    <div class="skill-card">
-                        <div class="skill-front">
-                            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/cplusplus/cplusplus-original.svg" alt="C++">
-                            <span>C++</span>
+                        <div class="skill-item">
+                            <div class="skill-card">
+                                <div class="skill-front">
+                                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/csharp/csharp-original.svg" alt="C#">
+                                    <span>C#</span>
+                                </div>
+                                <div class="skill-back"><span class="skill-name">C#</span><span class="skill-level">Intermediate</span></div>
+                            </div>
                         </div>
-                        <div class="skill-back">
-                            <span class="skill-name">C++</span>
-                            <span class="skill-level">Proficient</span>
+                        <div class="skill-item">
+                            <div class="skill-card">
+                                <div class="skill-front">
+                                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg" alt="Python">
+                                    <span>Python</span>
+                                </div>
+                                <div class="skill-back"><span class="skill-name">Python</span><span class="skill-level">Proficient</span></div>
+                            </div>
                         </div>
-                    </div>
-                </div>
-                <div class="skill-item">
-                    <div class="skill-card">
-                        <div class="skill-front">
-                            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/csharp/csharp-original.svg" alt="C#">
-                            <span>C#</span>
+                        <div class="skill-item">
+                            <div class="skill-card">
+                                <div class="skill-front">
+                                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/php/php-original.svg" alt="PHP">
+                                    <span>PHP</span>
+                                </div>
+                                <div class="skill-back"><span class="skill-name">PHP</span><span class="skill-level">Intermediate</span></div>
+                            </div>
                         </div>
-                        <div class="skill-back">
-                            <span class="skill-name">C#</span>
-                            <span class="skill-level">Intermediate</span>
-                        </div>
-                    </div>
-                </div>
-                <div class="skill-item">
-                    <div class="skill-card">
-                        <div class="skill-front">
-                            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg" alt="Python">
-                            <span>Python</span>
-                        </div>
-                        <div class="skill-back">
-                            <span class="skill-name">Python</span>
-                            <span class="skill-level">Proficient</span>
-                        </div>
-                    </div>
-                </div>
-                <div class="skill-item">
-                    <div class="skill-card">
-                        <div class="skill-front">
-                            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/docker/docker-original.svg" alt="Docker">
-                            <span>Docker</span>
-                        </div>
-                        <div class="skill-back">
-                            <span class="skill-name">Docker</span>
-                            <span class="skill-level">Intermediate</span>
-                        </div>
-                    </div>
-                </div>
-                <div class="skill-item">
-                    <div class="skill-card">
-                        <div class="skill-front">
-                            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/git/git-original.svg" alt="Git">
-                            <span>Git</span>
-                        </div>
-                        <div class="skill-back">
-                            <span class="skill-name">Git</span>
-                            <span class="skill-level">Proficient</span>
+                        <div class="skill-item">
+                            <div class="skill-card">
+                                <div class="skill-front">
+                                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/bash/bash-original.svg" alt="Bash">
+                                    <span>Bash</span>
+                                </div>
+                                <div class="skill-back"><span class="skill-name">Bash</span><span class="skill-level">Intermediate</span></div>
+                            </div>
                         </div>
                     </div>
                 </div>
-                <div class="skill-item">
-                    <div class="skill-card">
-                        <div class="skill-front">
-                            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/php/php-original.svg" alt="PHP">
-                            <span>PHP</span>
+
+                <div class="skills-category">
+                    <p class="category-label">Dev Tools</p>
+                    <div class="skills-group">
+                        <div class="skill-item">
+                            <div class="skill-card">
+                                <div class="skill-front">
+                                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/docker/docker-original.svg" alt="Docker">
+                                    <span>Docker</span>
+                                </div>
+                                <div class="skill-back"><span class="skill-name">Docker</span><span class="skill-level">Intermediate</span></div>
+                            </div>
                         </div>
-                        <div class="skill-back">
-                            <span class="skill-name">PHP</span>
-                            <span class="skill-level">Intermediate</span>
-                        </div>
-                    </div>
-                </div>
-                <div class="skill-item">
-                    <div class="skill-card">
-                        <div class="skill-front">
-                            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/html5/html5-original.svg" alt="HTML5">
-                            <span>HTML5</span>
-                        </div>
-                        <div class="skill-back">
-                            <span class="skill-name">HTML5</span>
-                            <span class="skill-level">Intermediate</span>
-                        </div>
-                    </div>
-                </div>
-                <div class="skill-item">
-                    <div class="skill-card">
-                        <div class="skill-front">
-                            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/css3/css3-original.svg" alt="CSS3">
-                            <span>CSS3</span>
-                        </div>
-                        <div class="skill-back">
-                            <span class="skill-name">CSS3</span>
-                            <span class="skill-level">Intermediate</span>
+                        <div class="skill-item">
+                            <div class="skill-card">
+                                <div class="skill-front">
+                                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/git/git-original.svg" alt="Git">
+                                    <span>Git</span>
+                                </div>
+                                <div class="skill-back"><span class="skill-name">Git</span><span class="skill-level">Proficient</span></div>
+                            </div>
                         </div>
                     </div>
                 </div>
-                <div class="skill-item">
-                    <div class="skill-card">
-                        <div class="skill-front">
-                            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/bash/bash-original.svg" alt="Bash">
-                            <span>Bash</span>
+
+                <div class="skills-category">
+                    <p class="category-label">Web &amp; Data</p>
+                    <div class="skills-group">
+                        <div class="skill-item">
+                            <div class="skill-card">
+                                <div class="skill-front">
+                                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/html5/html5-original.svg" alt="HTML5">
+                                    <span>HTML5</span>
+                                </div>
+                                <div class="skill-back"><span class="skill-name">HTML5</span><span class="skill-level">Intermediate</span></div>
+                            </div>
                         </div>
-                        <div class="skill-back">
-                            <span class="skill-name">Bash</span>
-                            <span class="skill-level">Intermediate</span>
+                        <div class="skill-item">
+                            <div class="skill-card">
+                                <div class="skill-front">
+                                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/css3/css3-original.svg" alt="CSS3">
+                                    <span>CSS3</span>
+                                </div>
+                                <div class="skill-back"><span class="skill-name">CSS3</span><span class="skill-level">Intermediate</span></div>
+                            </div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-card">
+                                <div class="skill-front">
+                                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/sqldeveloper/sqldeveloper-original.svg" alt="Oracle SQL">
+                                    <span>Oracle SQL</span>
+                                </div>
+                                <div class="skill-back"><span class="skill-name">Oracle SQL</span><span class="skill-level">Beginner</span></div>
+                            </div>
                         </div>
                     </div>
                 </div>
-                <div class="skill-item">
-                    <div class="skill-card">
-                        <div class="skill-front">
-                            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/sqldeveloper/sqldeveloper-original.svg" alt="Oracle SQL">
-                            <span>Oracle SQL</span>
-                        </div>
-                        <div class="skill-back">
-                            <span class="skill-name">Oracle SQL</span>
-                            <span class="skill-level">Beginner</span>
-                        </div>
-                    </div>
-                </div>
+
             </div>
         </div>
     </section>
 
+    <!-- ── Projects ── -->
     <section id="projects">
-        <div class="section-inner">
+        <div class="section-inner fade-in">
             <h2>Projects</h2>
             <div class="projects-grid">
                 <div class="project-card">
@@ -217,7 +224,7 @@
                         <a href="https://github.com/findraj/Simple-Packet-Sniffer" target="_blank" rel="noopener">findraj/Simple-Packet-Sniffer</a>
                     </div>
                     <h3>Simple Packet Sniffer</h3>
-                    <p>CLI tool for sniffing (capturing and parsing) incoming and outgoing packets</p>
+                    <p>CLI tool for sniffing (capturing and parsing) incoming and outgoing packets.</p>
                     <div class="project-tags">
                         <span>C++</span>
                         <span>Bash</span>
@@ -229,7 +236,7 @@
                         <a href="https://github.com/findraj/Network-Traffic-Monitoring-Tool" target="_blank" rel="noopener">findraj/Network-Traffic-Monitoring-Tool</a>
                     </div>
                     <h3>Network Traffic Monitoring Tool</h3>
-                    <p>CLI tool similar to iftop</p>
+                    <p>CLI tool similar to iftop for live network traffic monitoring.</p>
                     <div class="project-tags">
                         <span>C++</span>
                         <span>Bash</span>
@@ -243,8 +250,9 @@
         </div>
     </section>
 
+    <!-- ── Education ── -->
     <section id="education">
-        <div class="section-inner">
+        <div class="section-inner fade-in">
             <h2>Education</h2>
             <div class="entry-list">
                 <div class="entry-item">
@@ -262,9 +270,9 @@
                     </div>
                 </div>
                 <div class="entry-item">
-                    <div class="entry-period"> 2013 – 2021</div>
+                    <div class="entry-period">2013 – 2021</div>
                     <div class="entry-details">
-                        <strong>English language School</strong>
+                        <strong>English Language School</strong>
                         <span>Jazyková škola Poprad, SK</span>
                     </div>
                 </div>
@@ -279,8 +287,9 @@
         </div>
     </section>
 
+    <!-- ── Experience ── -->
     <section id="experience">
-        <div class="section-inner">
+        <div class="section-inner fade-in">
             <h2>Work Experience</h2>
             <div class="entry-list">
                 <div class="entry-item">
@@ -295,8 +304,9 @@
         </div>
     </section>
 
+    <!-- ── Contact ── -->
     <section id="contact">
-        <div class="section-inner">
+        <div class="section-inner fade-in">
             <h2>Contact</h2>
             <div class="contact-list">
                 <a href="mailto:jankofindra@gmail.com">
@@ -311,8 +321,14 @@
                     <i class="fa-brands fa-instagram"></i>
                     <span>@findrajan</span>
                 </a>
+                <a href="https://github.com/findraj" target="_blank" rel="noopener">
+                    <i class="fa-brands fa-github"></i>
+                    <span>findraj</span>
+                </a>
             </div>
+            <p class="footer-note">Designed &amp; built by Ján Findra · <span id="year"></span></p>
         </div>
     </section>
+
 </body>
 </html>
