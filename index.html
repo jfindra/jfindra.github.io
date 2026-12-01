@@ -144,7 +144,6 @@
                 <p class="ln indent-2"><span class="k">github</span>     <a class="lnk" href="https://github.com/jfindra" target="_blank" rel="noopener">jfindra</a></p>
                 <p class="ln c">" designed &amp; built by Ján Findra · <span id="year"></span></p>
                 <p class="ln c">" vim: set ft=markdown ts=2 sw=2 et :</p>
-                <p class="ln"><span class="cursor" aria-hidden="true"></span></p>
             </section>
 
         </div>
@@ -153,12 +152,15 @@
     <!-- ── Help window ── -->
     <div id="help" role="dialog" aria-label="Keybinding help" hidden>
         <p class="help-title">*:findra-help*</p>
-        <p><span class="key">j</span> / <span class="key">k</span>        scroll down / up one line</p>
-        <p><span class="key">Ctrl-d</span> / <span class="key">Ctrl-u</span>  scroll half a page down / up</p>
-        <p><span class="key">gg</span> / <span class="key">G</span>       jump to top / bottom</p>
+        <p><span class="key">h</span> <span class="key">j</span> <span class="key">k</span> <span class="key">l</span>   move cursor left / down / up / right</p>
+        <p><span class="key">w</span> <span class="key">b</span> <span class="key">e</span>       word motions</p>
+        <p><span class="key">0</span> <span class="key">^</span> <span class="key">$</span>       line start / first non-blank / line end</p>
+        <p><span class="key">gg</span> / <span class="key">G</span>      cursor to first / last line</p>
+        <p><span class="key">Ctrl-d</span> / <span class="key">Ctrl-u</span>  half page down / up</p>
+        <p><span class="key">zz</span> / <span class="key">zt</span> / <span class="key">zb</span>  center / top / bottom cursor line</p>
         <p><span class="key">1</span>–<span class="key">6</span>          switch buffer (section)</p>
         <p><span class="key">:</span>          command mode — try <span class="key">:wq</span></p>
-        <p><span class="key">i</span>          insert mode (Esc to return to normal)</p>
+        <p><span class="key">click</span>       place the cursor with the mouse</p>
         <p><span class="key">?</span>          close this window</p>
     </div>
 

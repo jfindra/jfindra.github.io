@@ -1,6 +1,8 @@
 // ── Vim-style portfolio logic ────────────────────────────────
 // Implements: live statusline, buffer-tab tracking, and vim-ish
-// keybindings (j/k, gg/G, Ctrl-d/u, :commands, i/Esc, ? help).
+// keybindings (hjkl, w/b/e, 0/^/$, gg/G, zz/zt/zb, Ctrl-d/u,
+// :commands, ? help) around a real vim-like cursor that moves
+// through the buffer — see the cursor section below.
 // Line wrapping is handled by CSS hanging indent (see style.css).
 
 const $  = (s) => document.querySelector(s);
@@ -21,16 +23,6 @@ const slPct = document.getElementById('sl-pct');
 const slPos = document.getElementById('sl-pos');
 let lines = $$('.ln');
 
-function currentLineNumber() {
-    const mid = window.scrollY + window.innerHeight / 2;
-    let n = 1;
-    for (let i = 0; i < lines.length; i++) {
-        if (lines[i].offsetTop <= mid) n = i + 1;
-        else break;
-    }
-    return n;
-}
-
 let ticking = false;
 function updateStatusline() {
     if (ticking) return;
@@ -40,11 +32,208 @@ function updateStatusline() {
         const total = document.documentElement.scrollHeight - window.innerHeight;
         const pct = total > 0 ? Math.round(window.scrollY / total * 100) : 0;
         slPct.textContent = pct === 0 ? 'Top' : (pct >= 99 ? 'Bot' : pct + '%');
-        slPos.textContent = currentLineNumber() + ':' + 1;
+        slPos.textContent = (cursor.line + 1) + ':' + (cursor.col + 1);
         updateActiveTab();
     });
 }
 window.addEventListener('scroll', updateStatusline, { passive: true });
+
+// ── Vim-style cursor ─────────────────────────────────────────
+// A block cursor that lives in the buffer like real vim: it has
+// a (line, col) position moved by motions (hjkl, w/b/e, 0/^/$,
+// gg/G), a sticky desired column for j/k (vim's curswant), and
+// the viewport only scrolls the minimum needed to keep it
+// visible (1 line of scrolloff). Clicking a line places the
+// cursor, like 'set mouse=a'.
+
+const cursorEl = document.createElement('span');
+cursorEl.className = 'cursor';
+cursorEl.setAttribute('aria-hidden', 'true');
+document.body.appendChild(cursorEl);
+
+// desired = the column j/k return to ($ sets it to Infinity)
+const cursor = { line: 0, col: 0, desired: 0 };
+
+function maxCol(i) {
+    const t = lines[i] ? lines[i].textContent : '';
+    return t.length ? t.length - 1 : 0;
+}
+
+function firstNonBlank(i) {
+    const t = lines[i] ? lines[i].textContent : '';
+    const m = t.search(/\S/);
+    return m < 0 ? 0 : m;
+}
+
+// resolve a column to a {node, offset} inside the line's text
+function locate(el, col) {
+    const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+    let remaining = col;
+    let node = walker.nextNode();
+    while (node) {
+        const len = node.textContent.length;
+        if (remaining <= len) return { node, offset: remaining };
+        remaining -= len;
+        node = walker.nextNode();
+    }
+    return null; // empty line
+}
+
+function updateCursor() {
+    const el = lines[cursor.line];
+    if (!el) return;
+    cursor.col = Math.min(cursor.col, maxCol(cursor.line));
+    const pos = locate(el, cursor.col);
+    let x, y, w, h;
+    if (pos) {
+        const range = document.createRange();
+        range.setStart(pos.node, pos.offset);
+        range.setEnd(pos.node, Math.min(pos.offset + 1, pos.node.textContent.length));
+        const r = range.getBoundingClientRect();
+        x = r.left; y = r.top;
+        w = r.width  || measureCharWidth();
+        h = r.height || lineHeight();
+    } else {
+        const r  = el.getBoundingClientRect();
+        const cs = getComputedStyle(el);
+        x = r.left + (parseFloat(cs.paddingLeft) || 0);
+        y = r.top;
+        w = measureCharWidth();
+        h = lineHeight();
+    }
+    cursorEl.style.left   = (x + window.scrollX) + 'px';
+    cursorEl.style.top    = (y + window.scrollY) + 'px';
+    cursorEl.style.width  = w + 'px';
+    cursorEl.style.height = h + 'px';
+}
+
+// scroll the minimum amount needed to keep the cursor on screen
+function ensureCursorVisible(behavior) {
+    const el = lines[cursor.line];
+    if (!el) return;
+    const r   = el.getBoundingClientRect();
+    const top = $('#tabline').offsetHeight + 6;
+    const bot = cmdline.getBoundingClientRect().top;
+    const m   = lineHeight(); // scrolloff: 1 line
+    let dy = 0;
+    if (r.top < top + m) dy = r.top - top - m;
+    else if (r.bottom > bot - m) dy = r.bottom - bot + m;
+    // 'instant' (not 'auto') — CSS sets html{scroll-behavior:smooth},
+    // and vim scrolls the viewport instantly while the cursor moves
+    if (dy) window.scrollBy({ top: dy, behavior: behavior || 'instant' });
+}
+
+function afterCursorMove(behavior) {
+    updateCursor();
+    ensureCursorVisible(behavior);
+    updateStatusline();
+}
+
+function setCursor(line, col, behavior) {
+    cursor.line = Math.max(0, Math.min(lines.length - 1, line));
+    if (col !== undefined) { cursor.col = col; cursor.desired = col; }
+    afterCursorMove(behavior);
+}
+
+function moveVert(dir) {
+    const n = Math.max(0, Math.min(lines.length - 1, cursor.line + dir));
+    cursor.line = n;
+    cursor.col = Math.min(cursor.desired, maxCol(n)); // sticky column
+    afterCursorMove();
+}
+
+// ── Word motions (w/b/e — cross lines, like vim) ─────────────
+// word chars = letters (incl. accented), digits, underscore — close
+// to vim's default 'iskeyword'
+const charClass = (c) => (/\s/.test(c) ? 0 : (/[\p{L}\p{N}_]/u.test(c) ? 1 : 2));
+
+function nextWordFrom(text, i) {
+    let p = Math.max(0, i);
+    if (i >= 0 && p < text.length && charClass(text[p]) !== 0) {
+        const c = charClass(text[p]);
+        while (p < text.length && charClass(text[p]) === c) p++;
+    }
+    while (p < text.length && charClass(text[p]) === 0) p++;
+    return p < text.length ? p : -1;
+}
+
+function prevWordFrom(text, i) {
+    let p = Math.min(i, text.length) - 1;
+    while (p >= 0 && charClass(text[p]) === 0) p--;
+    if (p < 0) return -1;
+    const c = charClass(text[p]);
+    while (p > 0 && charClass(text[p - 1]) === c) p--;
+    return p;
+}
+
+function endWordFrom(text, i) {
+    let p = i + 1;
+    while (p < text.length && charClass(text[p]) === 0) p++;
+    if (p >= text.length) return -1;
+    const c = charClass(text[p]);
+    while (p + 1 < text.length && charClass(text[p + 1]) === c) p++;
+    return p;
+}
+
+function moveWordForward() {
+    let li  = cursor.line;
+    let hit = nextWordFrom(lines[li].textContent, cursor.col);
+    while (hit < 0 && ++li < lines.length) hit = nextWordFrom(lines[li].textContent, -1);
+    if (hit >= 0) setCursor(li, hit);
+}
+
+function moveWordBackward() {
+    let li  = cursor.line;
+    let hit = prevWordFrom(lines[li].textContent, cursor.col);
+    while (hit < 0 && --li >= 0) hit = prevWordFrom(lines[li].textContent, lines[li].textContent.length);
+    if (hit >= 0) setCursor(li, hit);
+}
+
+function moveWordEnd() {
+    let li  = cursor.line;
+    let hit = endWordFrom(lines[li].textContent, cursor.col);
+    while (hit < 0 && ++li < lines.length) hit = endWordFrom(lines[li].textContent, -1);
+    if (hit >= 0) setCursor(li, hit);
+}
+
+// zz / zt / zb — center / top / bottom the cursor line
+function scrollCursorLine(where) {
+    const el = lines[cursor.line];
+    if (!el) return;
+    const r   = el.getBoundingClientRect();
+    const top = $('#tabline').offsetHeight + 8;
+    const bot = cmdline.getBoundingClientRect().top - 8;
+    let dy;
+    if (where === 't')      dy = r.top - top;
+    else if (where === 'b') dy = r.bottom - bot;
+    else                    dy = (r.top + r.bottom) / 2 - (top + bot) / 2;
+    if (dy) window.scrollBy({ top: dy, behavior: 'smooth' });
+}
+
+// click a line to place the cursor (like 'set mouse=a')
+document.addEventListener('click', (e) => {
+    const ln  = e.target.closest ? e.target.closest('.ln') : null;
+    const idx = ln ? lines.indexOf(ln) : -1;
+    if (idx < 0) return;
+    let col  = 0;
+    let node = null;
+    let off  = 0;
+    if (document.caretPositionFromPoint) {
+        const p = document.caretPositionFromPoint(e.clientX, e.clientY);
+        if (p && ln.contains(p.offsetNode)) { node = p.offsetNode; off = p.offset; }
+    } else if (document.caretRangeFromPoint) {
+        const r = document.caretRangeFromPoint(e.clientX, e.clientY);
+        if (r && ln.contains(r.startContainer)) { node = r.startContainer; off = r.startOffset; }
+    }
+    if (node && node.nodeType === Node.TEXT_NODE) {
+        const walker = document.createTreeWalker(ln, NodeFilter.SHOW_TEXT);
+        for (let n = walker.nextNode(); n; n = walker.nextNode()) {
+            if (n === node) { col += off; break; }
+            col += n.textContent.length;
+        }
+    }
+    setCursor(idx, Math.min(col, maxCol(idx)));
+});
 
 // ── Active buffer tab tracking ───────────────────────────────
 const tabs = $$('#tabline .tab');
@@ -87,6 +276,15 @@ function gotoSection(id) {
         block: s.offsetHeight < window.innerHeight * 0.9 ? 'center' : 'start',
     });
     activateTab(id);
+    // the cursor follows into the section's first line
+    const first = s.querySelector('.ln');
+    const idx = first ? lines.indexOf(first) : -1;
+    if (idx >= 0) {
+        cursor.line = idx;
+        cursor.col = 0;
+        cursor.desired = 0;
+        updateCursor();
+    }
 }
 
 tabs.forEach((t) =>
@@ -234,6 +432,8 @@ function restoreSections() {
 
 function refreshLineRefs() {
     lines = $$('.ln');
+    cursor.line = Math.min(cursor.line, lines.length - 1);
+    updateCursor();
     updateStatusline();
 }
 
@@ -285,7 +485,7 @@ const cmdline = document.getElementById('cmdline');
 const cmdText = document.getElementById('cmd-text');
 const help = document.getElementById('help');
 
-let mode = 'NORMAL';        // NORMAL | INSERT | CMD
+let mode = 'NORMAL';        // NORMAL | CMD
 let cmdBuffer = '';
 let lastKey = '';
 let lastKeyTime = 0;
@@ -315,6 +515,10 @@ function exitCmd() {
 
 function runCommand(raw) {
     const cmd = raw.trim();
+    // leave CMD mode first — the result message must survive exitCmd()
+    // clearing the prompt, so showMsg() has to run after it
+    exitCmd();
+    if (!cmd) return; // ':\n' is a silent no-op, like real vim
     switch (cmd) {
         case 'w':
             showMsg("E45: 'readonly' option is set (add ! to override)", 'error');
@@ -348,13 +552,16 @@ function runCommand(raw) {
         default:
             showMsg('E492: Not an editor command: ' + cmd, 'error');
     }
-    exitCmd();
 }
 
 // ── Scrolling helpers ────────────────────────────────────────
-function scrollLines(n) { window.scrollBy({ top: n * lineHeight(), behavior: 'auto' }); }
-function scrollHalfPage(sign) { window.scrollBy({ top: sign * window.innerHeight * 0.5, behavior: 'auto' }); }
-function goTo(target) { window.scrollTo({ top: target, behavior: 'smooth' }); }
+// Ctrl-d/u: move the cursor half a page, viewport follows
+function halfPage(sign) {
+    const n = Math.max(1, Math.round(window.innerHeight / lineHeight() / 2));
+    cursor.line = Math.max(0, Math.min(lines.length - 1, cursor.line + sign * n));
+    cursor.col = Math.min(cursor.desired, maxCol(cursor.line));
+    afterCursorMove();
+}
 function sectionIndex(i) {
     if (sections[i - 1]) gotoSection(sections[i - 1].id);
 }
@@ -364,8 +571,8 @@ window.addEventListener('keydown', (e) => {
     if (e.ctrlKey || e.metaKey || e.altKey) {
         if (e.ctrlKey && !e.metaKey && !e.altKey) {
             const key = e.key.toLowerCase();
-            if (key === 'd') { e.preventDefault(); scrollHalfPage(1); }
-            else if (key === 'u') { e.preventDefault(); scrollHalfPage(-1); }
+            if (key === 'd') { e.preventDefault(); halfPage(1); }
+            else if (key === 'u') { e.preventDefault(); halfPage(-1); }
         }
         return;
     }
@@ -387,20 +594,41 @@ window.addEventListener('keydown', (e) => {
         return;
     }
 
-    // insert mode: only Esc does anything
-    if (mode === 'INSERT') {
-        if (e.key === 'Escape') setMode('NORMAL');
-        return;
-    }
+    let seq = false; // a multi-key sequence (gg, zz…) just completed
 
     switch (e.key) {
-        case 'j': scrollLines(3); break;
-        case 'k': scrollLines(-3); break;
-        case 'G': goTo(document.documentElement.scrollHeight); break;
-        case 'g':
-            if (lastKey === 'g' && Date.now() - lastKeyTime < 600) goTo(0);
+        case 'h': setCursor(cursor.line, Math.max(0, cursor.col - 1)); break;
+        case 'j': moveVert(1); break;
+        case 'k': moveVert(-1); break;
+        case 'l': setCursor(cursor.line, Math.min(maxCol(cursor.line), cursor.col + 1)); break;
+        case 'w': moveWordForward(); break;
+        case 'b':
+            if (lastKey === 'z' && Date.now() - lastKeyTime < 600) { scrollCursorLine('b'); seq = true; }
+            else moveWordBackward();
             break;
-        case 'i': setMode('INSERT'); break;
+        case 'e': moveWordEnd(); break;
+        case '0': setCursor(cursor.line, 0); break;
+        case '^': setCursor(cursor.line, firstNonBlank(cursor.line)); break;
+        case '$':
+            cursor.desired = Infinity; // like vim: $ sticks across j/k
+            cursor.col = maxCol(cursor.line);
+            afterCursorMove();
+            break;
+        case 'G':
+            setCursor(lines.length - 1, Math.min(cursor.desired, maxCol(lines.length - 1)), 'smooth');
+            break;
+        case 'g':
+            if (lastKey === 'g' && Date.now() - lastKeyTime < 600) {
+                setCursor(0, Math.min(cursor.desired, maxCol(0)), 'smooth');
+                seq = true;
+            }
+            break;
+        case 'z':
+            if (lastKey === 'z' && Date.now() - lastKeyTime < 600) { scrollCursorLine('c'); seq = true; }
+            break;
+        case 't':
+            if (lastKey === 'z' && Date.now() - lastKeyTime < 600) { scrollCursorLine('t'); seq = true; }
+            break;
         case ':':
             e.preventDefault();
             cmdBuffer = '';
@@ -420,7 +648,7 @@ window.addEventListener('keydown', (e) => {
             break;
     }
 
-    lastKey = e.key;
+    lastKey    = seq ? '' : e.key;
     lastKeyTime = Date.now();
 });
 
@@ -430,4 +658,9 @@ document.addEventListener('click', (e) => {
 });
 
 // ── Initial paint ────────────────────────────────────────────
+// vim opens a file with the cursor on 1:1
+cursor.line = 0;
+cursor.col = 0;
+cursor.desired = 0;
+updateCursor();
 updateStatusline();
