@@ -1,7 +1,7 @@
 // ── Vim-style portfolio logic ────────────────────────────────
-// Implements: tildes below EOF, live statusline, buffer-tab
-// tracking, and real vim-ish keybindings (j/k, gg/G, Ctrl-d/u,
-// :commands, i/Esc, ? help).
+// Implements: live statusline, buffer-tab tracking, and vim-ish
+// keybindings (j/k, gg/G, Ctrl-d/u, :commands, i/Esc, ? help).
+// Line wrapping is handled by CSS hanging indent (see style.css).
 
 const $  = (s) => document.querySelector(s);
 const $$ = (s) => [...document.querySelectorAll(s)];
@@ -11,16 +11,15 @@ const yearEl = document.getElementById('year');
 if (yearEl) yearEl.textContent = new Date().getFullYear();
 
 // ── Line height (used for j/k scrolling) ─────────────────────
-const firstLine = document.querySelector('.ln');
 function lineHeight() {
-    if (!firstLine) return 24;
-    return firstLine.getBoundingClientRect().height || 24;
+    const ln = document.querySelector('.ln');
+    return ln ? (ln.getBoundingClientRect().height || 24) : 24;
 }
 
 // ── Statusline: position + percentage ────────────────────────
 const slPct = document.getElementById('sl-pct');
 const slPos = document.getElementById('sl-pos');
-const lines = $$('.ln');
+let lines = $$('.ln');
 
 function currentLineNumber() {
     const mid = window.scrollY + window.innerHeight / 2;
@@ -96,6 +95,189 @@ tabs.forEach((t) =>
         gotoSection(t.dataset.section);
     })
 );
+
+// ── Responsive wrapping with real numbered lines ──────────────
+// Long logical lines are re-flowed into multiple .ln elements so
+// each visual line gets its own number. This is CSS-aware: the
+// indent is expressed via --indent on each .ln, so continuation
+// rows inherit the same indent class and stay aligned.
+
+const MAX_LINE = 72;
+const MIN_CPL  = 16;
+
+const bufferEl = document.getElementById('buffer');
+const sectionHTML = sections.map((s) => s.innerHTML);
+
+let wrapped = false;
+let lastCpl = null;
+
+function measureCharWidth() {
+    const ref = document.querySelector('.ln:not(.t)');
+    const cs = getComputedStyle(ref || document.body);
+    const probe = document.createElement('span');
+    probe.style.visibility = 'hidden';
+    probe.style.position = 'absolute';
+    probe.style.whiteSpace = 'pre';
+    probe.style.fontFamily = cs.fontFamily;
+    probe.style.fontSize = cs.fontSize;
+    probe.style.fontWeight = cs.fontWeight;
+    probe.textContent = '0'.repeat(50);
+    document.body.appendChild(probe);
+    const w = probe.getBoundingClientRect().width / 50;
+    probe.remove();
+    return w || 8;
+}
+
+function charsPerLine() {
+    const ln = document.querySelector('.ln');
+    if (!ln) return MAX_LINE;
+    const before = getComputedStyle(ln, '::before');
+    const gutter = (parseFloat(before.width) || 0) + (parseFloat(before.marginRight) || 0);
+    const bcs = getComputedStyle(bufferEl);
+    const avail = bufferEl.clientWidth
+        - parseFloat(bcs.paddingLeft) - parseFloat(bcs.paddingRight)
+        - gutter;
+    return Math.max(MIN_CPL, Math.floor(avail / measureCharWidth()));
+}
+
+function getIndentChars(el) {
+    const v = getComputedStyle(el).getPropertyValue('--indent').trim();
+    const n = parseInt(v, 10);
+    return Number.isFinite(n) ? n : 0;
+}
+
+function tokenize(el) {
+    const tokens = [];
+    (function walk(node, cls) {
+        node.childNodes.forEach((child) => {
+            if (child.nodeType === Node.TEXT_NODE) {
+                if (child.textContent.length) tokens.push({ text: child.textContent, cls });
+            } else if (child.nodeType === Node.ELEMENT_NODE) {
+                walk(child, child.getAttribute('class') || cls);
+            }
+        });
+    })(el, '');
+    return tokens;
+}
+
+function dropDotLeaders(tokens) {
+    const out = [];
+    let skipNext = false;
+    for (const t of tokens) {
+        if (/\bdim\b/.test(t.cls) && /^\.{3,}$/.test(t.text)) {
+            const prev = out[out.length - 1];
+            skipNext = prev ? /\s$/.test(prev.text) : false;
+            continue;
+        }
+        if (skipNext) {
+            skipNext = false;
+            if (!t.cls && /^\s+$/.test(t.text)) continue;
+        }
+        out.push(t);
+    }
+    return out;
+}
+
+function splitRows(tokens, cpl) {
+    const rows = [[]];
+    let len = 0;
+    const pad = (t) => (/\btag\b/.test(t.cls) ? 1 : 0);
+    for (const t of tokens) {
+        let text = t.text;
+        while (text.length) {
+            const need = text.length + pad(t);
+            if (need <= cpl) {
+                if (len + need > cpl) { rows.push([]); len = 0; }
+                rows[rows.length - 1].push({ cls: t.cls, text });
+                len += need;
+                text = '';
+            } else if (len >= cpl) {
+                rows.push([]); len = 0;
+            } else {
+                const room = cpl - len - pad(t);
+                if (room <= 0) { rows.push([]); len = 0; continue; }
+                let take = Math.min(room, text.length);
+                const brk = text.lastIndexOf(' ', take);
+                if (brk > cpl / 3) take = brk + 1;
+                rows[rows.length - 1].push({ cls: t.cls, text: text.slice(0, take) });
+                len += take + pad(t);
+                text = text.slice(take);
+                if (text.length) { rows.push([]); len = 0; }
+            }
+        }
+    }
+    return rows;
+}
+
+function buildRows(el, rows) {
+    return rows.map((row) => {
+        const node = document.createElement(el.tagName);
+        for (const attr of el.attributes) node.setAttribute(attr.name, attr.value);
+        if (!row.length) node.classList.add('empty');
+        row.forEach((tok) => {
+            if (tok.cls) {
+                const s = document.createElement('span');
+                s.className = tok.cls;
+                s.textContent = tok.text;
+                node.appendChild(s);
+            } else {
+                node.appendChild(document.createTextNode(tok.text));
+            }
+        });
+        return node;
+    });
+}
+
+function restoreSections() {
+    sections.forEach((s, i) => { s.innerHTML = sectionHTML[i]; });
+}
+
+function refreshLineRefs() {
+    lines = $$('.ln');
+    updateStatusline();
+}
+
+function layout() {
+    const baseCpl = charsPerLine();
+    if (baseCpl === lastCpl) return;
+    lastCpl = baseCpl;
+
+    // no early return — wrapping is desired at all widths (mobile
+    // wrapping style applied to desktop as well per user preference)
+
+    restoreSections();
+    wrapped = true;
+    const dropDots = baseCpl < 50;
+
+    sections.forEach((sec) => {
+        [...sec.children].forEach((el) => {
+            if (!el.classList.contains('ln')) return;
+            if (el.classList.contains('empty')) return;
+            // flex headers and links have their own CSS wrapping
+            if (el.classList.contains('project-hdr') || el.classList.contains('lnk-line')) return;
+            const indent = getIndentChars(el);
+            const cpl = Math.max(MIN_CPL, baseCpl - indent);
+            let tokens = tokenize(el);
+            if (dropDots) tokens = dropDotLeaders(tokens);
+            const rows = splitRows(tokens, cpl);
+            if (rows.length > 1) el.replaceWith(...buildRows(el, rows));
+        });
+    });
+    refreshLineRefs();
+}
+
+let resizeTimer;
+window.addEventListener('resize', () => {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(layout, 150);
+});
+
+function initLayout() { lastCpl = null; layout(); }
+initLayout();
+if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(initLayout);
+    setTimeout(initLayout, 800);
+}
 
 // ── Modes & command line ─────────────────────────────────────
 const modeEl = document.getElementById('mode');
@@ -247,5 +429,5 @@ document.addEventListener('click', (e) => {
     if (!help.hidden && !help.contains(e.target)) help.hidden = true;
 });
 
-// ── Initial paint (after all definitions) ────────────────────
+// ── Initial paint ────────────────────────────────────────────
 updateStatusline();

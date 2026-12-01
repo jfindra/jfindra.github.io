@@ -25,6 +25,11 @@
 
     --tabline-h: 2.1em;
     --lastline-h: 2.6em;
+
+    /* gutter for line numbers */
+    --gutter-w: 4ch;
+    --gutter-gap: 1.5ch;
+    --gutter: calc(var(--gutter-w) + var(--gutter-gap));
 }
 
 * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -94,23 +99,68 @@ body {
 
 section { scroll-margin-top: calc(var(--tabline-h) + .8em); }
 
-/* every line gets a gutter number */
+/* every line gets a gutter number. Wrapped visual lines are
+   indented to the content edge (hanging indent) via CSS padding,
+   replacing the previous JS reflow which lost indentation. */
 .ln {
+    --indent: 0ch;
     counter-increment: line;
     white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+    padding-left: calc(var(--gutter) + var(--indent));
     min-height: var(--line-h);
 }
 .ln::before {
     content: counter(line);
     display: inline-block;
-    width: 4ch;
-    margin-right: 1.5ch;
+    width: var(--gutter-w);
+    margin-left: calc(-1 * (var(--gutter) + var(--indent)));
+    margin-right: var(--gutter-gap);
     text-align: right;
     color: var(--gray-dim);
     user-select: none;
 }
 .ln.empty::before { opacity: .45; }
 .ln.empty { min-height: var(--line-h); }
+
+.ln.indent-2 { --indent: 2ch; }
+.ln.indent-4 { --indent: 4ch; }
+
+/* project header: title | flexible dot leader | tags; wraps cleanly */
+.ln.project-hdr {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0;
+    row-gap: .35em;
+}
+.ln.project-hdr .ph-title { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.ln.project-hdr .leader {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: clip;
+    color: var(--gray);
+    opacity: .9;
+    padding: 0;
+    margin: 0;
+}
+.ln.project-hdr .ph-tags {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: .4em;
+    margin-left: auto;
+}
+.ln.project-hdr .n {
+    margin-left: auto;
+    white-space: nowrap;
+}
+@media (max-width: 520px) {
+    .ln.project-hdr .leader { display: none; }
+}
+a.lnk-line { overflow-wrap: anywhere; word-break: break-word; }
 
 /* ── Syntax ──────────────────────────────────────────────── */
 
@@ -130,12 +180,12 @@ section { scroll-margin-top: calc(var(--tabline-h) + .8em); }
 .tag {
     color: var(--yellow);
     background: var(--bg1);
-    padding: 0 .35em;
+    padding: 0 .25em;
     border-radius: 2px;
     font-size: .85em;
 }
 
-.bar { letter-spacing: .05em; }
+.bar { color: inherit; }
 .bar.g { color: var(--green); }
 .bar.y { color: var(--yellow); }
 .bar.o { color: var(--orange); }
@@ -170,7 +220,7 @@ a.lnk-line:hover .aqua { color: var(--bg0-hard); }
 /* image preview window */
 .imgwin {
     display: inline-block;
-    margin: .4em 0 .4em 5.5ch;
+    margin: .4em 0 .4em var(--gutter);
     max-width: 15em;
     border: 1px solid var(--bg2);
     background: var(--bg0);
@@ -239,9 +289,10 @@ a.lnk-line:hover .aqua { color: var(--bg0-hard); }
 #mode.mode-insert { background: var(--green); }
 #mode.mode-visual { background: var(--purple); }
 
-.sl-file    { color: var(--fg); font-weight: 700; }
+.sl-file    { color: var(--fg); font-weight: 700; white-space: nowrap;
+              overflow: hidden; text-overflow: ellipsis; flex: 1 1 auto; min-width: 0; }
 .sl-flags   { color: var(--yellow); }
-.sl-spacer  { flex: 1; }
+.sl-spacer  { flex: 0 0 auto; }
 .sl-enc     { color: var(--gray); }
 #sl-pct     { color: var(--fg-dim); min-width: 3.5em; text-align: right; }
 #sl-pos     { color: var(--fg-dim); min-width: 5em; text-align: right; }
@@ -259,6 +310,8 @@ a.lnk-line:hover .aqua { color: var(--bg0-hard); }
     padding: .8em 1.2em .9em;
     font-size: 14px;
     max-width: min(92vw, 26rem);
+    max-height: 60vh;
+    overflow: auto;
 }
 #help p { white-space: pre; }
 #help .help-title { color: var(--yellow); margin-bottom: .4em; }
@@ -274,11 +327,17 @@ a.lnk-line:hover .aqua { color: var(--bg0-hard); }
 /* ── Small screens ───────────────────────────────────────── */
 
 @media (max-width: 640px) {
-    body { font-size: 12.5px; }
-    .ln::before { width: 3ch; margin-right: 1ch; }
+    :root { --gutter-w: 3ch; --gutter-gap: 1ch; }
+    body { font-size: 12px; }
     .sl-enc, .sl-flags { display: none; }
     #tabline-right { display: none; }
     .ln.t { font-size: 1.1em; }
+    #help { font-size: 11.5px; right: .5rem; left: .5rem; max-width: none; }
+    #help p { white-space: pre-wrap; }
+    .imgwin { margin-left: var(--gutter); max-width: 13em; }
+    #statusline { font-size: 11.5px; gap: .5em; }
+    #sl-pct { min-width: 2.8em; }
+    #sl-pos { min-width: 4.2em; }
 }
 
 /* ── Reduced motion ──────────────────────────────────────── */
