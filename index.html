@@ -4,355 +4,196 @@
     <title>Ján Findra</title>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Ján Findra — Computer Science Student & Quality Engineer">
     <link rel="stylesheet" href="css/style.css">
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
     <script src="js/main.js" defer></script>
 </head>
 <body>
 
-    <div id="scroll-progress"></div>
-
-    <nav id="nav">
-        <a id="logo" href="#hero"><i class="fa-solid fa-laptop-code"></i></a>
-        <ul id="nav-links">
-            <li><a href="#about">About</a></li>
-            <li><a href="#skills">Skills</a></li>
-            <li><a href="#projects">Projects</a></li>
-            <li><a href="#education">Education</a></li>
-            <li><a href="#experience">Experience</a></li>
-            <li><a href="#contact">Contact</a></li>
-        </ul>
-        <button id="menu-btn" aria-label="Toggle menu" onclick="toggleMenu()">
-            <span></span><span></span><span></span>
-        </button>
+    <!-- ── Tabline ── -->
+    <nav id="tabline" aria-label="Section navigation">
+        <a href="#about" class="tab" data-section="about">1&nbsp;about.md</a>
+        <a href="#skills" class="tab" data-section="skills">2&nbsp;skills.md</a>
+        <a href="#projects" class="tab" data-section="projects">3&nbsp;projects.md</a>
+        <a href="#education" class="tab" data-section="education">4&nbsp;education.md</a>
+        <a href="#experience" class="tab" data-section="experience">5&nbsp;experience.md</a>
+        <a href="#contact" class="tab" data-section="contact">6&nbsp;contact.md</a>
+        <span id="tabline-right">jan@findra:~</span>
     </nav>
 
-    <div id="mobile-menu">
-        <ul>
-            <li><a href="#about" onclick="toggleMenu()">About</a></li>
-            <li><a href="#skills" onclick="toggleMenu()">Skills</a></li>
-            <li><a href="#projects" onclick="toggleMenu()">Projects</a></li>
-            <li><a href="#education" onclick="toggleMenu()">Education</a></li>
-            <li><a href="#experience" onclick="toggleMenu()">Experience</a></li>
-            <li><a href="#contact" onclick="toggleMenu()">Contact</a></li>
-        </ul>
+    <!-- ── Buffer ── -->
+    <main id="buffer">
+        <div id="content">
+
+            <p class="ln c">" ~/.findra/README.md</p>
+            <p class="ln c">" maint: bc. Ján Findra &lt;jankofindra@gmail.com&gt;</p>
+            <p class="ln c">" mode: portfolio</p>
+
+            <!-- ── About ── -->
+            <section id="about">
+                <p class="ln t"># <span class="title">Ján Findra</span></p>
+                <p class="ln sub">  computer science student &amp; sustaining engineer</p>
+                <p class="ln empty"></p>
+                <p class="ln"><span class="k"># About</span></p>
+                <p class="ln empty"></p>
+                <p class="ln">  My name is Ján Findra and I am a student at the Brno</p>
+                <p class="ln">  University of Technology (FIT), specializing in cyber</p>
+                <p class="ln">  security, currently pursuing a master's degree in</p>
+                <p class="ln">  Informatics. I am interested in programming, web</p>
+                <p class="ln">  development and hardware, as well as artificial</p>
+                <p class="ln">  intelligence and machine learning. I am constantly</p>
+                <p class="ln">  trying to improve my skills and learn new things. I am</p>
+                <p class="ln">  a responsible and reliable person who works well both</p>
+                <p class="ln">  in a team and independently.</p>
+                <p class="ln empty"></p>
+                <figure class="imgwin">
+                    <figcaption>img/me.jpg</figcaption>
+                    <img src="img/me.jpg" alt="Ján Findra">
+                </figure>
+            </section>
+
+            <!-- ── Skills ── -->
+            <section id="skills">
+                <p class="ln empty"></p>
+                <p class="ln"><span class="k"># Skills</span></p>
+                <p class="ln empty"></p>
+                <p class="ln"><span class="k">languages:</span></p>
+                <p class="ln">    C          <span class="bar g">██████████</span>  proficient</p>
+                <p class="ln">    C++        <span class="bar g">██████████</span>  proficient</p>
+                <p class="ln">    C#         <span class="bar y">███████░░░</span>  intermediate</p>
+                <p class="ln">    Python     <span class="bar g">██████████</span>  proficient</p>
+                <p class="ln">    PHP        <span class="bar y">███████░░░</span>  intermediate</p>
+                <p class="ln">    Bash       <span class="bar g">██████████</span>  proficient</p>
+                <p class="ln empty"></p>
+                <p class="ln"><span class="k">dev tools:</span></p>
+                <p class="ln">    Docker     <span class="bar y">███████░░░</span>  intermediate</p>
+                <p class="ln">    Podman     <span class="bar y">███████░░░</span>  intermediate</p>
+                <p class="ln">    Git        <span class="bar g">██████████</span>  proficient</p>
+                <p class="ln empty"></p>
+                <p class="ln"><span class="k">web &amp; data:</span></p>
+                <p class="ln">    HTML5      <span class="bar y">███████░░░</span>  intermediate</p>
+                <p class="ln">    CSS3       <span class="bar y">███████░░░</span>  intermediate</p>
+                <p class="ln">    Oracle SQL <span class="bar o">████░░░░░░</span>  beginner</p>
+            </section>
+
+            <!-- ── Projects ── -->
+            <section id="projects">
+                <p class="ln empty"></p>
+                <p class="ln"><span class="k"># Projects</span></p>
+                <p class="ln empty"></p>
+                <p class="ln">  <span class="b">TMS</span> <span class="dim">· tone mapping studio</span> <span class="dim">.............................</span> <span class="tag">C++</span> <span class="tag">Bash</span> <span class="tag">Docker</span></p>
+                <p class="ln">    contributor — as part of my bachelor thesis I</p>
+                <p class="ln">    implemented 3 methods based on research papers;</p>
+                <p class="ln">    open-source project implementing methods of tone</p>
+                <p class="ln">    mapping in one tool</p>
+                <a class="ln lnk-line" href="https://github.com/cadik/TMS" target="_blank" rel="noopener">    <span class="aqua">→</span> github.com/cadik/TMS</a>
+                <p class="ln empty"></p>
+                <p class="ln">  <span class="b">Simple Packet Sniffer</span> <span class="dim">.................................</span> <span class="tag">C++</span> <span class="tag">Bash</span></p>
+                <p class="ln">    CLI tool for sniffing (capturing and parsing)</p>
+                <p class="ln">    incoming and outgoing packets</p>
+                <a class="ln lnk-line" href="https://github.com/findraj/Simple-Packet-Sniffer" target="_blank" rel="noopener">    <span class="aqua">→</span> github.com/findraj/Simple-Packet-Sniffer</a>
+                <p class="ln empty"></p>
+                <p class="ln">  <span class="b">Network Traffic Monitoring Tool</span> <span class="dim">....................</span> <span class="tag">C++</span> <span class="tag">Bash</span></p>
+                <p class="ln">    CLI tool similar to iftop for live network</p>
+                <p class="ln">    traffic monitoring</p>
+                <a class="ln lnk-line" href="https://github.com/findraj/Network-Traffic-Monitoring-Tool" target="_blank" rel="noopener">    <span class="aqua">→</span> github.com/findraj/Network-Traffic-Monitoring-Tool</a>
+                <p class="ln empty"></p>
+                <p class="ln">  <span class="b">XML Generator and Code Interpreter</span> <span class="dim">.....................</span> <span class="tag">PHP</span> <span class="tag">Python</span></p>
+                <p class="ln">    two-part project processing and interpreting</p>
+                <p class="ln">    IPPcode24 instructions — one part generates XML</p>
+                <p class="ln">    from source code, the other interprets the XML</p>
+                <a class="ln lnk-line" href="https://github.com/findraj/XML-Generator-and-Code-Interpreter" target="_blank" rel="noopener">    <span class="aqua">→</span> github.com/findraj/XML-Generator-and-Code-Interpreter</a>
+                <p class="ln empty"></p>
+                <p class="ln">  <span class="b">Auction Dynamics Simulation</span> <span class="dim">...........................</span> <span class="tag">C++</span> <span class="tag">Python</span></p>
+                <p class="ln">    modeling and simulating the dynamics of an</p>
+                <p class="ln">    auction using the SHO (Simulation of Human</p>
+                <p class="ln">    Operations) approach</p>
+                <a class="ln lnk-line" href="https://github.com/findraj/Auction-Dynamics-Simulation" target="_blank" rel="noopener">    <span class="aqua">→</span> github.com/findraj/Auction-Dynamics-Simulation</a>
+                <p class="ln empty"></p>
+                <p class="ln dim">  more on <a class="lnk" href="https://github.com/jfindra" target="_blank" rel="noopener">github.com/jfindra</a> <span class="aqua">←</span></p>
+            </section>
+
+            <!-- ── Education ── -->
+            <section id="education">
+                <p class="ln empty"></p>
+                <p class="ln"><span class="k"># Education</span></p>
+                <p class="ln empty"></p>
+                <p class="ln">  <span class="b">brno university of technology, fit</span> <span class="dim">..............</span> <span class="n">2025 – now</span></p>
+                <p class="ln">    master's degree — informatics</p>
+                <p class="ln empty"></p>
+                <p class="ln">  <span class="b">brno university of technology, fit</span> <span class="dim">.............</span> <span class="n">2022 – 2025</span></p>
+                <p class="ln">    bachelor's degree — informatics</p>
+                <p class="ln empty"></p>
+                <p class="ln">  <span class="b">jazyková škola poprad</span> <span class="dim">..........................</span> <span class="n">2013 – 2021</span></p>
+                <p class="ln">    english language school</p>
+                <p class="ln empty"></p>
+                <p class="ln"><span class="k">spoken languages:</span></p>
+                <p class="ln">    english   <span class="bar g">██████████</span>  C1–C2 (state exam)</p>
+                <p class="ln">    slovak    <span class="bar g">██████████</span>  native</p>
+                <p class="ln">    german    <span class="bar y">██████░░░░</span>  B1 (duolingo)</p>
+            </section>
+
+            <!-- ── Experience ── -->
+            <section id="experience">
+                <p class="ln empty"></p>
+                <p class="ln"><span class="k"># Experience</span></p>
+                <p class="ln empty"></p>
+                <p class="ln">  <span class="b">red hat</span> <span class="dim">.....................................</span> <span class="n">jul 2026 – now</span></p>
+                <p class="ln">    intern · rhel sustaining engineering</p>
+                <p class="ln">    backport fixes to older RHEL releases</p>
+                <p class="ln empty"></p>
+                <p class="ln">  <span class="b">fortix</span> <span class="dim">.................................</span> <span class="n">mar 2025 – jun 2026</span></p>
+                <p class="ln">    quality engineer · full remote</p>
+                <p class="ln">    providing testing and support for developers to</p>
+                <p class="ln">    ensure the quality of the developed product</p>
+            </section>
+
+            <!-- ── Contact ── -->
+            <section id="contact">
+                <p class="ln empty"></p>
+                <p class="ln"><span class="k"># Contact</span></p>
+                <p class="ln empty"></p>
+                <p class="ln">  <span class="k">email</span>      <a class="lnk" href="mailto:jankofindra@gmail.com">jankofindra@gmail.com</a></p>
+                <p class="ln">  <span class="k">discord</span>    <span class="b">soteks</span></p>
+                <p class="ln">  <span class="k">instagram</span>  <a class="lnk" href="https://instagram.com/findrajan" target="_blank" rel="noopener">@findrajan</a></p>
+                <p class="ln">  <span class="k">github</span>     <a class="lnk" href="https://github.com/jfindra" target="_blank" rel="noopener">jfindra</a></p>
+                <p class="ln c">" designed &amp; built by Ján Findra · <span id="year"></span></p>
+                <p class="ln c">" vim: set ft=markdown ts=2 sw=2 et :</p>
+                <p class="ln"><span class="cursor" aria-hidden="true"></span></p>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- ── Help window ── -->
+    <div id="help" role="dialog" aria-label="Keybinding help" hidden>
+        <p class="help-title">*:findra-help*</p>
+        <p><span class="key">j</span> / <span class="key">k</span>        scroll down / up one line</p>
+        <p><span class="key">Ctrl-d</span> / <span class="key">Ctrl-u</span>  scroll half a page down / up</p>
+        <p><span class="key">gg</span> / <span class="key">G</span>       jump to top / bottom</p>
+        <p><span class="key">1</span>–<span class="key">6</span>          switch buffer (section)</p>
+        <p><span class="key">:</span>          command mode — try <span class="key">:wq</span></p>
+        <p><span class="key">i</span>          insert mode (Esc to return to normal)</p>
+        <p><span class="key">?</span>          close this window</p>
     </div>
 
-    <nav id="section-dots" aria-label="Section navigation">
-        <a href="#hero"       data-label="Top"><span></span></a>
-        <a href="#about"      data-label="About"><span></span></a>
-        <a href="#skills"     data-label="Skills"><span></span></a>
-        <a href="#projects"   data-label="Projects"><span></span></a>
-        <a href="#education"  data-label="Education"><span></span></a>
-        <a href="#experience" data-label="Experience"><span></span></a>
-        <a href="#contact"    data-label="Contact"><span></span></a>
-    </nav>
+    <!-- ── Command line ── -->
+    <div id="cmdline"><span id="cmd-text"></span><span id="cmd-caret"></span></div>
 
-    <!-- ── Hero ── -->
-    <section id="hero">
-        <div class="hero-content fade-in visible">
-            <h1>bc. Ján Findra</h1>
-            <p>Computer Science Student &amp; Quality Engineer</p>
-        </div>
-        <a href="#about" class="scroll-hint" aria-label="Scroll down">
-            <i class="fa-solid fa-chevron-down"></i>
-        </a>
-    </section>
-
-    <!-- ── About ── -->
-    <section id="about">
-        <div class="section-inner fade-in">
-            <div id="about-content">
-                <img src="img/me.jpg" alt="Ján Findra">
-                <div class="about-text">
-                    <h2>About me</h2>
-                    <p>My name is Ján Findra and I am a student at the BUT (Brno University of Technology) FIT (Faculty of Informatics) with specialization on Cyber Security, currently pursuing a master's degree in Informatics. I am interested in programming, web development, and hardware, as well as artificial intelligence and machine learning. I am constantly trying to improve my skills and learn new things. I am a responsible and reliable person who works well both in a team and independently.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- ── Skills ── -->
-    <section id="skills">
-        <div class="section-inner fade-in">
-            <h2>Skills</h2>
-            <div class="skills-categories">
-
-                <div class="skills-category">
-                    <p class="category-label">Languages</p>
-                    <div class="skills-group">
-                        <div class="skill-item">
-                            <div class="skill-card">
-                                <div class="skill-front">
-                                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/c/c-original.svg" alt="C">
-                                    <span>C</span>
-                                </div>
-                                <div class="skill-back"><span class="skill-name">C</span><span class="skill-level">Proficient</span></div>
-                            </div>
-                        </div>
-                        <div class="skill-item">
-                            <div class="skill-card">
-                                <div class="skill-front">
-                                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/cplusplus/cplusplus-original.svg" alt="C++">
-                                    <span>C++</span>
-                                </div>
-                                <div class="skill-back"><span class="skill-name">C++</span><span class="skill-level">Proficient</span></div>
-                            </div>
-                        </div>
-                        <div class="skill-item">
-                            <div class="skill-card">
-                                <div class="skill-front">
-                                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/csharp/csharp-original.svg" alt="C#">
-                                    <span>C#</span>
-                                </div>
-                                <div class="skill-back"><span class="skill-name">C#</span><span class="skill-level">Intermediate</span></div>
-                            </div>
-                        </div>
-                        <div class="skill-item">
-                            <div class="skill-card">
-                                <div class="skill-front">
-                                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg" alt="Python">
-                                    <span>Python</span>
-                                </div>
-                                <div class="skill-back"><span class="skill-name">Python</span><span class="skill-level">Proficient</span></div>
-                            </div>
-                        </div>
-                        <div class="skill-item">
-                            <div class="skill-card">
-                                <div class="skill-front">
-                                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/php/php-original.svg" alt="PHP">
-                                    <span>PHP</span>
-                                </div>
-                                <div class="skill-back"><span class="skill-name">PHP</span><span class="skill-level">Intermediate</span></div>
-                            </div>
-                        </div>
-                        <div class="skill-item">
-                            <div class="skill-card">
-                                <div class="skill-front">
-                                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/bash/bash-original.svg" alt="Bash">
-                                    <span>Bash</span>
-                                </div>
-                                <div class="skill-back"><span class="skill-name">Bash</span><span class="skill-level">Intermediate</span></div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="skills-category">
-                    <p class="category-label">Dev Tools</p>
-                    <div class="skills-group">
-                        <div class="skill-item">
-                            <div class="skill-card">
-                                <div class="skill-front">
-                                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/docker/docker-original.svg" alt="Docker">
-                                    <span>Docker</span>
-                                </div>
-                                <div class="skill-back"><span class="skill-name">Docker</span><span class="skill-level">Intermediate</span></div>
-                            </div>
-                        </div>
-                        <div class="skill-item">
-                            <div class="skill-card">
-                                <div class="skill-front">
-                                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/git/git-original.svg" alt="Git">
-                                    <span>Git</span>
-                                </div>
-                                <div class="skill-back"><span class="skill-name">Git</span><span class="skill-level">Proficient</span></div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="skills-category">
-                    <p class="category-label">Web &amp; Data</p>
-                    <div class="skills-group">
-                        <div class="skill-item">
-                            <div class="skill-card">
-                                <div class="skill-front">
-                                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/html5/html5-original.svg" alt="HTML5">
-                                    <span>HTML5</span>
-                                </div>
-                                <div class="skill-back"><span class="skill-name">HTML5</span><span class="skill-level">Intermediate</span></div>
-                            </div>
-                        </div>
-                        <div class="skill-item">
-                            <div class="skill-card">
-                                <div class="skill-front">
-                                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/css3/css3-original.svg" alt="CSS3">
-                                    <span>CSS3</span>
-                                </div>
-                                <div class="skill-back"><span class="skill-name">CSS3</span><span class="skill-level">Intermediate</span></div>
-                            </div>
-                        </div>
-                        <div class="skill-item">
-                            <div class="skill-card">
-                                <div class="skill-front">
-                                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/sqldeveloper/sqldeveloper-original.svg" alt="Oracle SQL">
-                                    <span>Oracle SQL</span>
-                                </div>
-                                <div class="skill-back"><span class="skill-name">Oracle SQL</span><span class="skill-level">Beginner</span></div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-            </div>
-        </div>
-    </section>
-
-    <!-- ── Projects ── -->
-    <section id="projects">
-        <div class="section-inner fade-in">
-            <h2>Projects</h2>
-            <div class="projects-grid">
-                <div class="project-card">
-                    <div class="project-header">
-                        <i class="fa-brands fa-github"></i>
-                        <a href="https://github.com/cadik/TMS" target="_blank" rel="noopener">cadik/TMS</a>
-                    </div>
-                    <h3>TMS</h3>
-                    <p>Contributor. As part of my Bachelor thesis I've implemented 3 methods based on research papers. TMS stands for Tone Mapping Studio and it is open source project to implement methods of tone mapping in one tool.</p>
-                    <div class="project-tags">
-                        <span>C++</span>
-                        <span>Bash</span>
-                        <span>Docker</span>
-                    </div>
-                </div>
-                <div class="project-card">
-                    <div class="project-header">
-                        <i class="fa-brands fa-github"></i>
-                        <a href="https://github.com/findraj/Simple-Packet-Sniffer" target="_blank" rel="noopener">findraj/Simple-Packet-Sniffer</a>
-                    </div>
-                    <h3>Simple Packet Sniffer</h3>
-                    <p>CLI tool for sniffing (capturing and parsing) incoming and outgoing packets.</p>
-                    <div class="project-tags">
-                        <span>C++</span>
-                        <span>Bash</span>
-                    </div>
-                </div>
-                <div class="project-card">
-                    <div class="project-header">
-                        <i class="fa-brands fa-github"></i>
-                        <a href="https://github.com/findraj/Network-Traffic-Monitoring-Tool" target="_blank" rel="noopener">findraj/Network-Traffic-Monitoring-Tool</a>
-                    </div>
-                    <h3>Network Traffic Monitoring Tool</h3>
-                    <p>CLI tool similar to iftop for live network traffic monitoring.</p>
-                    <div class="project-tags">
-                        <span>C++</span>
-                        <span>Bash</span>
-                    </div>
-                </div>
-                <div class="project-card">
-                    <div class="project-header">
-                        <i class="fa-brands fa-github"></i>
-                        <a href="https://github.com/findraj/XML-Generator-and-Code-Interpreter" target="_blank" rel="noopener">findraj/XML-Generator-and-Code-Interpreter</a>
-                    </div>
-                    <h3>XML Generator and Code Interpreter</h3>
-                    <p>The IPPCode Processor is a two-part project designed to process and interpret IPPcode24 instructions. The first part generates XML from IPPcode24 source code, while the second part interprets the generated XML to execute the instructions.</p>
-                    <div class="project-tags">
-                        <span>PHP</span>
-                        <span>Python</span>
-                    </div>
-                </div>
-                <div class="project-card">
-                    <div class="project-header">
-                        <i class="fa-brands fa-github"></i>
-                        <a href="https://github.com/findraj/Auction-Dynamics-Simulation" target="_blank" rel="noopener">findraj/Auction-Dynamics-Simulation</a>
-                    </div>
-                    <h3>Auction Dynamics Simulation</h3>
-                    <p>This project focuses on modeling and simulating the dynamics of an auction using the SHO (Simulation of Human Operations) approach.</p>
-                    <div class="project-tags">
-                        <span>C++</span>
-                        <span>Python</span>
-                    </div>
-                </div>
-            </div>
-            <a href="https://github.com/findraj" class="github-link" target="_blank" rel="noopener">
-                <i class="fa-brands fa-github"></i>
-                <span>findraj on GitHub</span>
-            </a>
-        </div>
-    </section>
-
-    <!-- ── Education ── -->
-    <section id="education">
-        <div class="section-inner fade-in">
-            <h2>Education</h2>
-            <div class="entry-list">
-                <div class="entry-item">
-                    <div class="entry-period">2025 – present</div>
-                    <div class="entry-details">
-                        <strong>Master's degree — Informatics</strong>
-                        <span>Brno University of Technology, Faculty of Informatics, CZ</span>
-                    </div>
-                </div>
-                <div class="entry-item">
-                    <div class="entry-period">2022 – 2025</div>
-                    <div class="entry-details">
-                        <strong>Bachelor's degree — Informatics</strong>
-                        <span>Brno University of Technology, Faculty of Informatics, CZ</span>
-                    </div>
-                </div>
-                <div class="entry-item">
-                    <div class="entry-period">2013 – 2021</div>
-                    <div class="entry-details">
-                        <strong>English Language School</strong>
-                        <span>Jazyková škola Poprad, SK</span>
-                    </div>
-                </div>
-            </div>
-
-            <h3>Languages</h3>
-            <ul class="lang-list">
-                <li><span>🇬🇧</span> English — C1–C2 (state exam)</li>
-                <li><span>🇸🇰</span> Slovak — native</li>
-                <li><span>🇩🇪</span> German — B1 (Duolingo)</li>
-            </ul>
-        </div>
-    </section>
-
-    <!-- ── Experience ── -->
-    <section id="experience">
-        <div class="section-inner fade-in">
-            <h2>Work Experience</h2>
-            <div class="entry-list">
-                <div class="entry-item">
-                    <div class="entry-period">March 2025 – present</div>
-                    <div class="entry-details">
-                        <strong>Fortix</strong>
-                        <span>Quality Engineer · Full Remote</span>
-                        <p>Providing testing and support for developers to ensure the quality of the developed product.</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- ── Contact ── -->
-    <section id="contact">
-        <div class="section-inner fade-in">
-            <h2>Contact</h2>
-            <div class="contact-list">
-                <a href="mailto:jankofindra@gmail.com">
-                    <i class="fa-regular fa-envelope"></i>
-                    <span>jankofindra@gmail.com</span>
-                </a>
-                <div>
-                    <i class="fa-brands fa-discord"></i>
-                    <span>Soteks</span>
-                </div>
-                <a href="https://instagram.com/findrajan" target="_blank" rel="noopener">
-                    <i class="fa-brands fa-instagram"></i>
-                    <span>@findrajan</span>
-                </a>
-                <a href="https://github.com/findraj" target="_blank" rel="noopener">
-                    <i class="fa-brands fa-github"></i>
-                    <span>findraj</span>
-                </a>
-            </div>
-            <p class="footer-note">Designed &amp; built by Ján Findra · <span id="year"></span></p>
-        </div>
-    </section>
+    <!-- ── Statusline ── -->
+    <footer id="statusline">
+        <span id="mode" class="mode-normal">NORMAL</span>
+        <span class="sl-file">~/.findra/README.md</span>
+        <span class="sl-flags">[+]</span>
+        <span class="sl-spacer"></span>
+        <span class="sl-enc">utf-8</span>
+        <span class="sl-enc">[unix]</span>
+        <span id="sl-pct">Top</span>
+        <span id="sl-pos">1:1</span>
+    </footer>
 
 </body>
 </html>
